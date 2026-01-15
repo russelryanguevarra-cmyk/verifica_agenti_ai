@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen AI Agent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-utensils"></i> Dispensa AI</h2>
+                <p>Informazioni raccolte</p>
+            </div>
+            <div class="sidebar-section">
+                <h3><i class="fas fa-shopping-basket"></i> Ingredienti</h3>
+                <ul id="pantry-list"></ul>
+            </div>
+            <div class="sidebar-section">
+                <h3><i class="fas fa-exclamation-circle"></i> Preferenze</h3>
+                <ul id="constraints-list"></ul>
+            </div>
+            <div class="sidebar-footer">
+                <p>Ricette generate: <span id="recipe-count">0</span></p>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <div id="chat-window"></div>
+            <div class="input-container">
+                <input type="text" id="user-msg" placeholder="Parla con l'assistente..." autocomplete="off">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

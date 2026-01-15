@@ -1,0 +1,66 @@
+body { font-family: 'Inter', sans-serif; margin: 0; display: flex; height: 100vh; background: #f4f7f6; overflow: hidden; }
+.app-container { display: flex; width: 100%; height: 100%; }
+
+/* Sidebar */
+.sidebar { width: 320px; background: #2c3e50; color: white; padding: 25px; box-shadow: 2px 0 10px rgba(0,0,0,0.1); overflow-y: auto; }
+.sidebar h2 { font-size: 1.4em; border-bottom: 2px solid #27ae60; padding-bottom: 10px; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { background: #34495e; padding: 10px; margin-bottom: 8px; border-radius: 5px; font-size: 0.9em; border-left: 4px solid #27ae60; }
+.tag-pref { background: #e67e22 !important; border: none !important; }
+.tag-people { background: #3498db !important; border: none !important; }
+
+/* Chat Window */
+.chat-area { flex-grow: 1; display: flex; flex-direction: column; background: white; }
+#chat-window { flex-grow: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+
+.message { padding: 15px; border-radius: 15px; max-width: 80%; line-height: 1.5; font-size: 1em; }
+.user { align-self: flex-end; background: #dcf8c6; }
+.agent { align-self: flex-start; background: #f1f0f0; }
+
+/* Recipe Card - RISOLTO PROBLEMA VISUALIZZAZIONE */
+.recipe-card {
+    background: white;
+    border: 2px solid #27ae60;
+    border-radius: 15px;
+    margin: 20px 0;
+    width: 100%;
+    display: block;
+    height: auto; /* Altezza dinamica */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.recipe-card-header {
+    background: #27ae60;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px 12px 0 0;
+}
+
+.badge { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; font-weight: bold; }
+
+.recipe-card-body { padding: 25px; }
+
+.recipe-section { margin-bottom: 25px; }
+
+.recipe-section h4 {
+    color: #27ae60;
+    border-bottom: 2px solid #f0fdf4;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+/* Gestione testo lungo e a capo */
+.text-content {
+    white-space: pre-line; /* Mantiene gli "a capo" dell'AI */
+    color: #333;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+/* Input */
+.input-container { padding: 20px; display: flex; border-top: 1px solid #eee; }
+input { flex-grow: 1; padding: 15px; border: 1px solid #ddd; border-radius: 30px; outline: none; }
+button { margin-left: 10px; background: #27ae60; color: white; border: none; padding: 0 25px; border-radius: 30px; cursor: pointer; font-weight: bold; }

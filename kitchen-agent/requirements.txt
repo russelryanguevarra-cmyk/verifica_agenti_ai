@@ -1,0 +1,7 @@
+# Dipendenze
+flask
+google-generativeai
+python-dotenv
+flask
+groq
+python-dotenv
