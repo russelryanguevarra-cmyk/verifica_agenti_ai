@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 app = Flask(__name__)
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+api_key = os.getenv("GROQ_API_KEY")
+client = Groq(api_key=api_key) if api_key else None
 
 # Istruzioni rigorose per l'AI
 SYSTEM_INSTRUCTIONS = """
@@ -45,6 +46,9 @@ def index():
 
 @app.route('/chat', methods=['POST'])
 def chat():
+    if not client:
+        return jsonify({"message": "Servizio AI non disponibile: imposta GROQ_API_KEY per attivare le risposte.", "ready": False, "recipes": []})
+
     try:
         user_input = request.json.get("message")
         history = request.json.get("history", [])
